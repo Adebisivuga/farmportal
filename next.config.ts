@@ -18,7 +18,13 @@ const nextConfig: NextConfig = {
     agentUpgrade: 'security',
   },
   images: {
-    localPatterns: [{ pathname: '/api/media/file/**' }],
+    localPatterns: [
+      { pathname: '/api/media/file/**' },
+      { pathname: '/ff2020-emblem.png' },
+      { pathname: '/ff2020-emblem-light.png' },
+      { pathname: '/ff2020-logo.png' },
+      { pathname: '/ff2020-logo-light.png' },
+    ],
     remotePatterns: [{ protocol: 'https', hostname: '*.public.blob.vercel-storage.com' }],
   },
   async headers() {

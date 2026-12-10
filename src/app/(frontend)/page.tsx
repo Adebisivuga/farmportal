@@ -6,7 +6,7 @@ import { JsonLd } from '@/components/JsonLd'
 import { Pollen } from '@/components/Pollen'
 import { SeasonCalendar } from '@/components/SeasonCalendar'
 import { SeedGame } from '@/components/SeedGame'
-import { Btn, Eyebrow, Icon, Marquee, SectionHead, SproutMark, Words } from '@/components/ui'
+import { Btn, Eyebrow, Icon, Marquee, SectionHead, Words } from '@/components/ui'
 import { getHomePage, getMarketplace, getSiteSettings, listCrops, listEvents, listFeaturedResources, listProjects, listStories } from '@/lib/queries'
 import { DESCRIPTION, RESOURCE_TYPE_LABELS, SITE_NAME, SITE_URL } from '@/lib/site'
 
@@ -315,7 +315,7 @@ export default async function HomePage() {
           <ul className="chip-list" data-reveal style={{ color: 'var(--cream)' }}>
             {(market.categories ?? []).map((c) => (
               <li key={c.label} className="chip" style={{ fontSize: '1.0625rem' }}>
-                <SproutMark className="marquee__sprout" />
+                <span className="marquee__dot marquee__dot--small" aria-hidden="true" />
                 {c.label}
               </li>
             ))}

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import type { CSSProperties } from 'react'
 
 import { ProducerForm, SubscribeForm } from '@/components/forms/Forms'
-import { Eyebrow, pad2, PageHero, SectionHead, SproutMark, Words } from '@/components/ui'
+import { Eyebrow, pad2, PageHero, SectionHead, Words } from '@/components/ui'
 import { getMarketplace } from '@/lib/queries'
 
 export const revalidate = 300
@@ -67,7 +67,7 @@ export default async function MarketplacePage() {
             >
               <span className="row" style={{ justifyContent: 'space-between' }}>
                 <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '0.875rem' }}>{pad2(i + 1)}</span>
-                <SproutMark className="marquee__sprout sprout--inherit" />
+                <span className="marquee__dot marquee__dot--small" aria-hidden="true" />
               </span>
               <span className="card__title">{c}</span>
             </li>

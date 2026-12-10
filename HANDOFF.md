@@ -69,9 +69,9 @@ Editorial and cultural-review requirements remain active; the Editor role does n
 
 ## Logos
 
-The existing FARE Farms sprout-and-wordmark remains in the header and footer.
+The FF2020 emblem replaces the former sprout logo. The existing “FARE Farms.” wordmark remains beside the emblem in the header and footer. The header uses the black emblem; the dark footer uses the cream emblem.
 
-The supplied `FF2020.png` lockup is displayed alongside the existing brand mark in the header and footer/loading treatment.
+The loading screen uses the full cream FF2020 logo. The favicon, browser icon, and Apple touch icon use the supplied FF2020 icon files.
 
 ## Deployment and large uploads
 
@@ -80,3 +80,5 @@ The Media collection uses direct browser uploads to Vercel Blob. The Vercel proj
 The production build runs the Payload migration before `pnpm build`, so migration `20261210_183844` creates the Page content and gallery tables in Vercel Postgres.
 
 The migration is idempotent, so it is safe to rerun if Vercel encounters a partially-created Page content schema.
+
+The FF2020 emblem, full loading logo, and favicon set were deployed with the updated Next.js version, Page content gallery, and Vercel Blob client uploads. Production migration `20261210_183844` completed before the Next.js build.

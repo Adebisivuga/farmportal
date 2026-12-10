@@ -35,7 +35,7 @@ export default buildConfig({
   admin: {
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
-    meta: { titleSuffix: ' — FARE Farms CMS' },
+    meta: { titleSuffix: ' — FARE Farms CMS', icons: { icon: '/icon.png' } },
   },
   collections: [
     // Knowledge

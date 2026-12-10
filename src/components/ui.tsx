@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import type { CSSProperties, ReactNode } from 'react'
 
 import type { MediaDoc } from '@/lib/types'
@@ -39,35 +40,26 @@ export const Icon = ({ name, size = 16, className, style }: { name: IconName; si
 
 /* ---------- Brand ---------- */
 
-export const Logo = ({ size = 64 }: { size?: number }) => (
-  // eslint-disable-next-line @next/next/no-img-element
-  <img
+export type LogoTone = 'dark' | 'light'
+
+export const Logo = ({ size = 64, tone = 'dark' }: { size?: number; tone?: LogoTone }) => (
+  <Image
     className="brand__logo"
-    src="/ff2020-logo.png"
+    src={tone === 'light' ? '/ff2020-emblem-light.png' : '/ff2020-emblem.png'}
     alt=""
-    width={size}
-    height={size}
-    aria-hidden="true"
+    width={258}
+    height={273}
+    style={{ height: size, width: 'auto' }}
   />
 )
 
-export const BrandMark = ({ size }: { size?: number }) => (
+export const BrandMark = ({ size, tone = 'dark' }: { size?: number; tone?: LogoTone }) => (
   <span className="brand">
-    <Logo size={size} />
-    <SproutMark className="brand__sprout" />
+    <Logo size={size} tone={tone} />
     <span className="brand__name">
       FARE Farms<span className="brand__dot">.</span>
     </span>
   </span>
-)
-
-/** The swaying sprout used between marquee words. */
-export const SproutMark = ({ className = '' }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
-    <path d="M12 22 V10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-    <path d="M12 14 C6 14 3 10 3 4 C9 4 12 8 12 14Z" fill="currentColor" />
-    <path d="M12 11 C17 11 21 8 21 3 C16 3 12 6 12 11Z" fill="currentColor" opacity=".7" />
-  </svg>
 )
 
 /* ---------- Type ---------- */
@@ -416,13 +408,13 @@ export function PageHero({
   )
 }
 
-/** A scrolling band of words with swaying sprouts between them. */
+/** A scrolling band of words separated by decorative dots. */
 export function Marquee({ items, tone = 'sun', tilt = false }: { items: string[]; tone?: 'sun' | 'soil'; tilt?: boolean }) {
   const run = (copy: number) =>
     [...items, ...items].map((item, i) => (
       <span key={`${copy}-${i}`} className="marquee__item">
         <span className="marquee__word">{item}</span>
-        <SproutMark className="marquee__sprout" />
+        <span className="marquee__dot" aria-hidden="true" />
       </span>
     ))
   return (

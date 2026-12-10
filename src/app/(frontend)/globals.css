@@ -919,19 +919,11 @@ textarea {
   display: inline-flex;
   align-items: center;
   gap: 0.625rem;
-  border-radius: 999px;
   color: var(--soil);
   text-decoration: none;
 }
 .brand__logo {
   display: block;
-  height: auto;
-  max-height: 4.5rem;
-  object-fit: contain;
-}
-.brand__sprout {
-  width: 1.35rem;
-  height: 1.35rem;
   flex: none;
 }
 .brand__name {
@@ -1352,14 +1344,11 @@ textarea {
   pointer-events: none;
   animation: intro-out 0.9s var(--ease) 0.75s forwards;
 }
-.intro__mark {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
+.intro__logo {
+  display: block;
+  width: min(22rem, 80vw);
+  height: auto;
   animation: fade-up 0.6s var(--ease-out) both;
-}
-.intro__mark .brand__name {
-  font-size: 1.5rem;
 }
 @keyframes intro-out {
   to {
@@ -1699,21 +1688,20 @@ textarea {
     font-size: 3rem;
   }
 }
-.marquee__sprout {
-  width: 1.5rem;
-  height: 1.5rem;
+.marquee__dot {
+  width: 1.25rem;
+  height: 1.25rem;
   flex-shrink: 0;
-  color: var(--m-icon, var(--clay));
-}
-.marquee--soil .marquee__sprout {
-  --m-icon: var(--sun);
-}
-.sprout--inherit {
-  color: inherit;
+  border-radius: 50%;
+  background: currentColor;
   opacity: 0.75;
 }
-.marquee__sprout {
-  animation: sway 3.5s ease-in-out infinite;
+.marquee__dot--small {
+  width: 0.625rem;
+  height: 0.625rem;
+}
+.marquee--soil .marquee__dot {
+  color: var(--sun);
 }
 
 /* ---------- Cell grid (values, pillars) ---------- */

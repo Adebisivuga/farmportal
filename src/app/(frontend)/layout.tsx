@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import Image from 'next/image'
 import { Bricolage_Grotesque, Inter } from 'next/font/google'
 import Script from 'next/script'
 import type { ReactNode } from 'react'
@@ -6,7 +7,6 @@ import type { ReactNode } from 'react'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { Motion } from '@/components/Motion'
-import { Logo, SproutMark } from '@/components/ui'
 import { getSiteSettings } from '@/lib/queries'
 import { DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site'
 import './globals.css'
@@ -33,14 +33,15 @@ export default async function FrontendLayout({ children }: { children: ReactNode
           Skip to content
         </a>
         {/* First-load curtain (pure CSS; hidden for reduced motion). */}
-        <div className="intro grain" aria-hidden="true">
-          <span className="intro__mark brand">
-            <Logo size={48} />
-            <SproutMark className="brand__sprout" />
-            <span className="brand__name" style={{ color: 'var(--cream)' }}>
-              FARE Farms<span className="brand__dot">.</span>
-            </span>
-          </span>
+        <div className="intro grain">
+          <Image
+            className="intro__logo"
+            src="/ff2020-logo-light.png"
+            alt="FARE Farm 2020 logo"
+            width={706}
+            height={568}
+            priority
+          />
         </div>
         <Header email={settings.contactEmail} place={settings.gardenName ? `${settings.gardenName}` : 'Vancouver, BC'} />
         <main id="main">{children}</main>

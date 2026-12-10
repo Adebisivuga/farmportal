@@ -67,7 +67,7 @@ export async function Footer() {
           FARE FARMS
         </p>
         <div className="ftr__bottom">
-          <BrandMark />
+          <BrandMark tone="light" />
           <p>
             © {new Date().getFullYear()} FARE Farms. {POSITIONING}
           </p>
