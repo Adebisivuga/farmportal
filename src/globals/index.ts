@@ -1,6 +1,6 @@
 import type { GlobalConfig } from 'payload'
 
-import { anyone, isAdmin, isEditor } from '@/access/roles'
+import { anyone, isAdmin } from '@/access/roles'
 import { revalidateGlobal } from '@/hooks/revalidate'
 
 export const LAND_ACKNOWLEDGMENT =
@@ -10,7 +10,7 @@ export const SiteSettings: GlobalConfig = {
   slug: 'site-settings',
   label: 'Site settings',
   admin: { group: 'Settings' },
-  access: { read: anyone, update: isEditor },
+  access: { read: anyone, update: isAdmin },
   hooks: { afterChange: [revalidateGlobal] },
   fields: [
     { name: 'contactEmail', type: 'email', defaultValue: 'hello@farefarms.ca', required: true },
@@ -39,7 +39,7 @@ export const HomePage: GlobalConfig = {
   slug: 'home-page',
   label: 'Home page',
   admin: { group: 'Settings' },
-  access: { read: anyone, update: isEditor },
+  access: { read: anyone, update: isAdmin },
   hooks: { afterChange: [revalidateGlobal] },
   fields: [
     {
@@ -82,6 +82,44 @@ export const HomePage: GlobalConfig = {
       type: 'textarea',
       defaultValue:
         'Our growing spaces support hands-on education, intergenerational learning, ecological care, and cultural connection.',
+    },
+  ],
+}
+
+export const PageContent: GlobalConfig = {
+  slug: 'page-content',
+  label: 'Page content',
+  admin: { group: 'Settings' },
+  access: { read: anyone, update: isAdmin },
+  hooks: { afterChange: [revalidateGlobal] },
+  fields: [
+    {
+      name: 'rootsGallery',
+      label: 'Our Roots gallery',
+      type: 'array',
+      labels: { singular: 'photo', plural: 'photos' },
+      fields: [{ name: 'image', type: 'upload', relationTo: 'media', required: true }],
+    },
+    {
+      name: 'landGardensGallery',
+      label: 'Land and Gardens gallery',
+      type: 'array',
+      labels: { singular: 'photo', plural: 'photos' },
+      fields: [{ name: 'image', type: 'upload', relationTo: 'media', required: true }],
+    },
+    {
+      name: 'foodCultureGallery',
+      label: 'Food and Culture gallery',
+      type: 'array',
+      labels: { singular: 'photo', plural: 'photos' },
+      fields: [{ name: 'image', type: 'upload', relationTo: 'media', required: true }],
+    },
+    {
+      name: 'eventsGallery',
+      label: 'Events gallery',
+      type: 'array',
+      labels: { singular: 'photo', plural: 'photos' },
+      fields: [{ name: 'image', type: 'upload', relationTo: 'media', required: true }],
     },
   ],
 }

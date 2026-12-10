@@ -6,7 +6,7 @@ import type { ReactNode } from 'react'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { Motion } from '@/components/Motion'
-import { Logo } from '@/components/ui'
+import { Logo, SproutMark } from '@/components/ui'
 import { getSiteSettings } from '@/lib/queries'
 import { DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site'
 import './globals.css'
@@ -36,6 +36,7 @@ export default async function FrontendLayout({ children }: { children: ReactNode
         <div className="intro grain" aria-hidden="true">
           <span className="intro__mark brand">
             <Logo size={48} />
+            <SproutMark className="brand__sprout" />
             <span className="brand__name" style={{ color: 'var(--cream)' }}>
               FARE Farms<span className="brand__dot">.</span>
             </span>

@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import type { CSSProperties } from 'react'
 
 import { Cta } from '@/components/Cta'
-import { Btn, Eyebrow, Marquee, PageHero, pad2, Photo, SectionHead, Words } from '@/components/ui'
-import { listPartners, listPeople, listTopics } from '@/lib/queries'
+import { Btn, Eyebrow, Marquee, PageHero, pad2, Photo, PhotoCredit, SectionHead, Words } from '@/components/ui'
+import { getPageContent, listPartners, listPeople, listTopics } from '@/lib/queries'
 import { DESCRIPTION } from '@/lib/site'
 
 export const revalidate = 300
@@ -22,8 +22,14 @@ const VALUES = [
 ]
 
 export default async function OurRootsPage() {
-  const [people, partners, topics] = await Promise.all([listPeople(), listPartners(), listTopics()])
+  const [people, partners, topics, pageContent] = await Promise.all([
+    listPeople(),
+    listPartners(),
+    listTopics(),
+    getPageContent(),
+  ])
   const heritageTopic = topics.find((t) => t.slug === 'african-agricultural-heritage')
+  const rootsGallery = pageContent.rootsGallery ?? []
 
   return (
     <>
@@ -48,6 +54,26 @@ export default async function OurRootsPage() {
           </div>
         </div>
       </section>
+
+      {rootsGallery.length ? (
+        <section className="wrap sec" aria-labelledby="roots-gallery-title">
+          <SectionHead
+            eyebrow="Our Roots photo gallery"
+            id="roots-gallery-title"
+            title="The work, the land, and *the people.*"
+          />
+          <div className="cols cols--3 mt-10" data-reveal>
+            {rootsGallery.map((item, i) => (
+              <figure key={item.image.id ?? i} style={{ margin: 0 }}>
+                <div style={{ position: 'relative', aspectRatio: '4 / 3', borderRadius: '1.5rem', overflow: 'hidden' }}>
+                  <Photo media={item.image} style={{ position: 'absolute', inset: 0 }} priority={i < 3} />
+                </div>
+                <PhotoCredit media={item.image} />
+              </figure>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <Marquee items={['Land', 'Food', 'Culture', 'Community', 'Heritage']} tone="soil" />
 

@@ -123,11 +123,13 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     'home-page': HomePage;
+    'page-content': PageContent;
     'site-settings': SiteSetting;
     'marketplace-settings': MarketplaceSetting;
   };
   globalsSelect: {
     'home-page': HomePageSelect<false> | HomePageSelect<true>;
+    'page-content': PageContentSelect<false> | PageContentSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     'marketplace-settings': MarketplaceSettingsSelect<false> | MarketplaceSettingsSelect<true>;
   };
@@ -1832,6 +1834,39 @@ export interface HomePage {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "page-content".
+ */
+export interface PageContent {
+  id: number;
+  rootsGallery?:
+    | {
+        image: number | Media;
+        id?: string | null;
+      }[]
+    | null;
+  landGardensGallery?:
+    | {
+        image: number | Media;
+        id?: string | null;
+      }[]
+    | null;
+  foodCultureGallery?:
+    | {
+        image: number | Media;
+        id?: string | null;
+      }[]
+    | null;
+  eventsGallery?:
+    | {
+        image: number | Media;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings".
  */
 export interface SiteSetting {
@@ -1889,6 +1924,39 @@ export interface HomePageSelect<T extends boolean = true> {
   pillarsIntro?: T;
   seedToStoryIntro?: T;
   gardensIntro?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "page-content_select".
+ */
+export interface PageContentSelect<T extends boolean = true> {
+  rootsGallery?:
+    | T
+    | {
+        image?: T;
+        id?: T;
+      };
+  landGardensGallery?:
+    | T
+    | {
+        image?: T;
+        id?: T;
+      };
+  foodCultureGallery?:
+    | T
+    | {
+        image?: T;
+        id?: T;
+      };
+  eventsGallery?:
+    | T
+    | {
+        image?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

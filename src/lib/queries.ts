@@ -10,6 +10,7 @@ import type {
   GuideDoc,
   HomePageDoc,
   MarketplaceDoc,
+  PageContentDoc,
   PartnerDoc,
   PersonDoc,
   ProjectDoc,
@@ -29,9 +30,16 @@ const PUBLIC = { overrideAccess: false, draft: false } as const
 type FindArgs = { collection: string; where?: Where; sort?: string; limit?: number; depth?: number }
 
 async function findDocs<T>({ collection, where, sort, limit = 100, depth = 1 }: FindArgs): Promise<T[]> {
-  const payload = await getPayloadClient()
-  const res = await payload.find({ collection: collection as never, where, sort, limit, depth, ...PUBLIC })
-  return res.docs as unknown as T[]
+  try {
+    const payload = await getPayloadClient()
+    const res = await payload.find({ collection: collection as never, where, sort, limit, depth, ...PUBLIC })
+    return res.docs as unknown as T[]
+  } catch (error) {
+    if (process.env.NODE_ENV === 'production') {
+      console.error(`[fare] Could not load collection "${collection}"`, error)
+    }
+    return []
+  }
 }
 
 async function findOne<T>(collection: string, slug: string, depth = 2): Promise<T | null> {
@@ -63,6 +71,7 @@ export const getSiteSettings = cache(() =>
   }),
 )
 export const getHomePage = cache(() => findGlobal<HomePageDoc>('home-page', {}))
+export const getPageContent = cache(() => findGlobal<PageContentDoc>('page-content', {}))
 export const getMarketplace = cache(() => findGlobal<MarketplaceDoc>('marketplace-settings', {}))
 
 /* ---------- Knowledge ---------- */

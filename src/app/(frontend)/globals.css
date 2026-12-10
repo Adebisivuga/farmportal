@@ -923,6 +923,17 @@ textarea {
   color: var(--soil);
   text-decoration: none;
 }
+.brand__logo {
+  display: block;
+  height: auto;
+  max-height: 4.5rem;
+  object-fit: contain;
+}
+.brand__sprout {
+  width: 1.35rem;
+  height: 1.35rem;
+  flex: none;
+}
 .brand__name {
   font-family: var(--font-display);
   font-size: 1.125rem;

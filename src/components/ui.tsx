@@ -39,19 +39,22 @@ export const Icon = ({ name, size = 16, className, style }: { name: IconName; si
 
 /* ---------- Brand ---------- */
 
-export const Logo = ({ size = 36 }: { size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
-    <circle cx="20" cy="20" r="19" fill="var(--leaf)" />
-    <path d="M8 29 Q20 25 32 29" stroke="var(--sun)" strokeWidth="2" fill="none" strokeLinecap="round" />
-    <path d="M20 28 V15" stroke="var(--cream)" strokeWidth="2" strokeLinecap="round" />
-    <path d="M20 19 C14 19 11 15 11 10 C17 10 20 14 20 19Z" fill="var(--cream)" />
-    <path d="M20 16 C25 16 29 13 29 8 C23 8 20 11 20 16Z" fill="var(--sun)" />
-  </svg>
+export const Logo = ({ size = 64 }: { size?: number }) => (
+  // eslint-disable-next-line @next/next/no-img-element
+  <img
+    className="brand__logo"
+    src="/ff2020-logo.png"
+    alt=""
+    width={size}
+    height={size}
+    aria-hidden="true"
+  />
 )
 
 export const BrandMark = ({ size }: { size?: number }) => (
   <span className="brand">
     <Logo size={size} />
+    <SproutMark className="brand__sprout" />
     <span className="brand__name">
       FARE Farms<span className="brand__dot">.</span>
     </span>

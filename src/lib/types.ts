@@ -197,6 +197,13 @@ export type SiteSettingsDoc = {
   social?: { label: string; url: string }[] | null
 }
 
+export type PageContentDoc = {
+  rootsGallery?: { image: MediaDoc }[] | null
+  landGardensGallery?: { image: MediaDoc }[] | null
+  foodCultureGallery?: { image: MediaDoc }[] | null
+  eventsGallery?: { image: MediaDoc }[] | null
+}
+
 export type HomePageDoc = {
   headline?: 'culture' | 'ancestral' | null
   heroIntro?: string | null

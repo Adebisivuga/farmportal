@@ -1,14 +1,14 @@
 import type { CollectionConfig } from 'payload'
 
-import { anyone, isEditor, isStaff } from '@/access/roles'
+import { anyone, isEditor } from '@/access/roles'
 
 export const Media: CollectionConfig = {
   slug: 'media',
   admin: { group: 'Settings', defaultColumns: ['filename', 'alt', 'credit', 'verified'] },
   access: {
     read: anyone,
-    create: isStaff,
-    update: isStaff,
+    create: isEditor,
+    update: isEditor,
     delete: isEditor,
   },
   fields: [

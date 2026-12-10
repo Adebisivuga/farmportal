@@ -6,7 +6,7 @@ import { type CSSProperties, useEffect, useRef } from 'react'
 
 import { initMenu, type MenuApi } from '@/lib/enhance/menu'
 import { MENU, NAV, POSITIONING } from '@/lib/site'
-import { Icon, Logo, Photo } from './ui'
+import { Icon, Logo, Photo, SproutMark } from './ui'
 
 const isCurrent = (pathname: string, href: string) => (href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`))
 
@@ -30,6 +30,7 @@ export function Header({ email = 'hello@farefarms.ca', place = 'Vancouver, BC' }
       <div className="hdr__bar">
         <Link href="/" className="brand" aria-label="FARE Farms — home">
           <Logo />
+          <SproutMark className="brand__sprout" />
           <span className="brand__name" aria-hidden="true">
             FARE Farms<span className="brand__dot">.</span>
           </span>
