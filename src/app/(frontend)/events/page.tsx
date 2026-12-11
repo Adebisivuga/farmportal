@@ -3,8 +3,8 @@ import Link from 'next/link'
 
 import { EventRow } from '@/components/cards'
 import { Cta } from '@/components/Cta'
-import { Btn, PageHero, SectionHead } from '@/components/ui'
-import { listEvents } from '@/lib/queries'
+import { Btn, PageHero, PagePhotoGallery, SectionHead } from '@/components/ui'
+import { getPageContent, listEvents } from '@/lib/queries'
 import { EVENT_CATEGORY_LABELS } from '@/lib/site'
 
 export const metadata: Metadata = {
@@ -19,7 +19,7 @@ export default async function EventsPage({ searchParams }: { searchParams: Searc
   const sp = await searchParams
   const category = typeof sp.category === 'string' && EVENT_CATEGORY_LABELS[sp.category] ? sp.category : ''
   const includePast = sp.past === '1'
-  const events = await listEvents({ category, includePast })
+  const [events, pageContent] = await Promise.all([listEvents({ category, includePast }), getPageContent()])
 
   const href = (next: { category?: string; past?: boolean }) => {
     const params = new URLSearchParams()
@@ -48,6 +48,13 @@ export default async function EventsPage({ searchParams }: { searchParams: Searc
           </Btn>
         </nav>
       </PageHero>
+
+      <PagePhotoGallery
+        photos={pageContent.eventsGallery}
+        id="events-gallery-title"
+        eyebrow="Events photo gallery"
+        title="Gathering *on the land.*"
+      />
 
       <section id="calendar" className="wrap sec" aria-labelledby="cal-title">
         <SectionHead

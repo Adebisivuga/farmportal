@@ -1862,6 +1862,7 @@ export interface PageContent {
         id?: string | null;
       }[]
     | null;
+  getInvolvedImage?: (number | null) | Media;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1957,6 +1958,7 @@ export interface PageContentSelect<T extends boolean = true> {
         image?: T;
         id?: T;
       };
+  getInvolvedImage?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

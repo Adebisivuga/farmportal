@@ -121,6 +121,7 @@ export const PageContent: GlobalConfig = {
       labels: { singular: 'photo', plural: 'photos' },
       fields: [{ name: 'image', type: 'upload', relationTo: 'media', required: true }],
     },
+    { name: 'getInvolvedImage', label: 'Get Involved featured image', type: 'upload', relationTo: 'media' },
   ],
 }
 

@@ -3,8 +3,8 @@ import type { CSSProperties } from 'react'
 
 import { Cta } from '@/components/Cta'
 import { ContributeForm, VolunteerForm } from '@/components/forms/Forms'
-import { Btn, Eyebrow, Icon, type IconName, pad2, PageHero, Words } from '@/components/ui'
-import { getSiteSettings } from '@/lib/queries'
+import { Btn, Eyebrow, Icon, type IconName, pad2, PageHero, Photo, PhotoCredit, Words } from '@/components/ui'
+import { getPageContent, getSiteSettings } from '@/lib/queries'
 
 export const metadata: Metadata = {
   title: 'Get Involved',
@@ -28,7 +28,7 @@ const CONTRIBUTE_STEPS = [
 ]
 
 export default async function GetInvolvedPage() {
-  const settings = await getSiteSettings()
+  const [settings, pageContent] = await Promise.all([getSiteSettings(), getPageContent()])
   return (
     <>
       <PageHero
@@ -37,6 +37,17 @@ export default async function GetInvolvedPage() {
         title="Many hands make *a harvest.*"
         intro="Whether you have an afternoon, an organization, or knowledge to share — there’s a place for you in the garden."
       />
+
+      {pageContent.getInvolvedImage ? (
+        <section className="wrap sec" aria-label="FARE Farms community">
+          <figure style={{ margin: 0 }}>
+            <div style={{ position: 'relative', aspectRatio: '16 / 9', borderRadius: '1.5rem', overflow: 'hidden' }}>
+              <Photo media={pageContent.getInvolvedImage} style={{ position: 'absolute', inset: 0 }} priority />
+            </div>
+            <PhotoCredit media={pageContent.getInvolvedImage} />
+          </figure>
+        </section>
+      ) : null}
 
       <section className="wrap sec" aria-label="Ways to take part">
         <nav aria-label="Ways to take part" className="paths" data-reveal>

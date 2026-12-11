@@ -1,84 +1,58 @@
-# FARE Farms CMS Handoff
+# FARE Farms handoff
 
 ## Site and deployment
 
-FARE Farms is an Afro-Indigenous-centred agricultural heritage and land stewardship website for Afro Van Connect and FARE Farms.
+FARE Farms is an Afro-Indigenous-centred agricultural heritage and land stewardship site for Afro Van Connect and FARE Farms.
 
 - Production: https://www.farefarms.com
-- Preview: https://farmportal-eta.vercel.app
+- Preview alias: https://farmportal-eta.vercel.app
+- Admin: https://www.farefarms.com/admin
 - Stack: Next.js 16, Payload CMS 3.82, Postgres, and Vercel Blob
-- Repository: https://github.com/Adebisivuga/farmportal.git
+- Repository: https://github.com/Adebisivuga/farmportal
 
-The bare domain `farefarms.com` currently does not load. This requires a DNS change on the domain owner's side. `www.farefarms.com` works.
+The FF2020 branding is already live and was not changed in this work. The current production deployment remains the previous release. Local gallery-rendering changes and a Page Content migration have not been pushed or deployed.
 
-## Admin and editor logins
+## Accounts and permissions
 
-- Admin username: `farefarmscanada@gmail.com`
-- Editor username: `afrovanconnect@gmail.com`
+- Admin username: `farefarmscanada@gmail.com` (existing account)
+- Kor's planned Editor username: `afrovanconnect@gmail.com` (account not yet created)
 
-Passwords are intentionally not documented here.
+No passwords are stored here. To create Kor's account, sign in as Admin, open **Users**, create Kor with `afrovanconnect@gmail.com`, assign **Editor**, and set the initial password directly in the CMS. Share credentials securely outside this repository.
 
-## Editor role
+The code configures Editors to manage media and editorial/educational content. Editors must not manage users, roles/access control, Site settings, or Page content. Admin-only save behavior and the live user's actual role/JWT still need verification; do not treat the permissions issue as fixed yet.
 
-The `editor` role may upload media and create, edit, and publish articles and educational content.
+## Photos and galleries
 
-The editor role cannot:
+The live Media API currently has 44 items. The live Page Content global has 0 Roots, 0 Land and Gardens, 0 Food and Culture, and 4 Events photos. The home hero already uses `IMG_4568.jpg`. No older Roots entries are attached to the Roots gallery now; use three suitable existing community/garden Media items, retaining the existing Events gallery, then add Kor's five new photos so Roots has eight.
 
-- change Site settings or Page content
-- change users or assign roles
-- change access control
-- change marketplace settings
+1. In `/admin`, open **Media** and upload JPG/PNG files. Add accurate alt text and photo credit.
+2. Open **Page content** and add the three existing community/garden images followed by `IMG_5379.JPG`, `IMG_4577.jpg`, `IMG_0803.jpg`, `IMG_0800.jpg`, and `IMG_0798.jpg` to **Our Roots gallery**.
+3. Add suitable existing garden photos to **Land and Gardens gallery** and food/culture photos to **Food and Culture gallery**. Keep the four existing **Events gallery** photos.
+4. Save and check the corresponding public pages. The local code now renders the Land, Food, and Events galleries. It also adds a Get Involved featured-image field; that field requires the pending migration/deployment before it is available in production.
 
-The Admin account is the only account that can manage users and site settings.
-
-### Creating Kor's account
-
-1. Sign in to the Admin account at `/admin`.
-2. Open **Users**.
-3. Create a user with the name for Kor and username `afrovanconnect@gmail.com`.
-4. Assign the **Editor** role.
-5. Save the account and send the account login details securely, outside this repository and outside this document.
-
-## Adding photos to the Our Roots gallery
-
-1. In `/admin`, open **Media**.
-2. Upload one JPG or PNG at a time.
-3. Fill in alt text and an accurate credit for every photo.
-4. Open **Page content**.
-5. Open **Our Roots gallery**.
-6. Add the 3 existing photos first, in their current order.
-7. Add the 5 new photos after them.
-8. Save the Page content global and confirm `/our-roots` shows 8 photos.
-
-The gallery currently supports images only.
-
-`FF2020video.mp4` is retained outside the gallery for now because the gallery and the supplied CMS Page content schema do not support video items.
-
-HEIC/HEIF source files must be converted to JPG before upload. Browsers do not consistently display HEIC files.
+Kor's `FF2020video.mp4` is not uploaded or placed. The current galleries are image-only and there is no video section; do not add the MP4 to a photo gallery. HEIC/HEIF originals must be converted to JPG before upload.
 
 ## Publishing an article
 
-1. Sign in as the Editor or Admin.
-2. Open **Knowledge** in the CMS.
-3. Choose the appropriate collection: Resources, Crops, Topics, People, Stories, Recipes, Projects, or a Stewardship Guide.
-4. Complete the content, media, consent, and review fields required by the collection.
-5. Review the required review/source fields.
-6. Publish or change the status as permitted by the collection workflow.
+In `/admin`, open **Knowledge**, choose **Resources** for an article, or the appropriate collection for crops, recipes, stories, or stewardship guides. Complete required content, source, consent, attribution, and review fields. Save as a draft while work is in progress; publish only when the required review and consent checks are complete.
 
-Editorial and cultural-review requirements remain active; the Editor role does not bypass publishing safeguards.
+## Branding
 
-## Logos
+The FF2020 emblem replaces the former sprout mark. The emblem and existing FARE Farms wordmark are live in the header/footer; the full logo, favicon, and app icons are also part of the deployed branding. Do not redo or replace this work.
 
-The FF2020 emblem replaces the former sprout logo. The existing “FARE Farms.” wordmark remains beside the emblem in the header and footer. The header uses the black emblem; the dark footer uses the cream emblem.
+## Verification and remaining work
 
-The loading screen uses the full cream FF2020 logo. The favicon, browser icon, and Apple touch icon use the supplied FF2020 icon files.
+- `pnpm typecheck` passed.
+- `pnpm build` compiled and exited successfully, but logged Payload database connection refusals during data-backed page generation. No local Postgres database was available, and no local database writes were attempted.
+- The local dev server started and served the FF2020 static image; page data could not be verified against a local database.
+- No photos were uploaded, no Editor account was created, the Admin role/JWT/save was not verified, and no production deployment was made.
+- The Vercel production environment lists `BLOB_READ_WRITE_TOKEN`, `PAYLOAD_SECRET`, `POSTGRES_URL`, and `DATABASE_URL`; values are intentionally not documented.
+- Do not deploy the local changes until the photos and CMS save behavior have been verified.
 
-## Deployment and large uploads
+## DNS follow-up (do not change DNS from this repository)
 
-The Media collection uses direct browser uploads to Vercel Blob. The Vercel project must keep `BLOB_READ_WRITE_TOKEN`, `PAYLOAD_SECRET`, and a production Postgres URL such as `DATABASE_URL` or `POSTGRES_URL`.
+`www.farefarms.com` currently resolves through Cloudflare and returns HTTP 200. A previous report said the apex had an A record at `198.18.233.36` and HTTPS returned an empty reply. A current query against Cloudflare/1.1.1.1 returned no apex A, AAAA, or CNAME answer, and HTTPS failed at DNS resolution. The Cloudflare agent should inspect the live zone and confirm the actual state.
 
-The production build runs the Payload migration before `pnpm build`, so migration `20261210_183844` creates the Page content and gallery tables in Vercel Postgres.
+Ready-to-paste Cloudflare-agent prompt:
 
-The migration is idempotent, so it is safe to rerun if Vercel encounters a partially-created Page content schema.
-
-The FF2020 emblem, full loading logo, and favicon set were deployed with the updated Next.js version, Page content gallery, and Vercel Blob client uploads. Production migration `20261210_183844` completed before the Next.js build.
+> Please inspect the Cloudflare DNS zone for `farefarms.com`. `www.farefarms.com` works and returns HTTP 200. A prior check reported an apex A record pointing to `198.18.233.36` with HTTPS returning an empty reply; a current check finds no A, AAAA, or CNAME answer for the apex and HTTPS fails DNS resolution. Please determine the current apex configuration, make `farefarms.com` load the same site as `www.farefarms.com` (preferably redirecting the apex to `https://www.farefarms.com`), and verify the DNS response, HTTPS response, and final redirect. Report the records or redirect rule changed and the verification results.

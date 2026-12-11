@@ -4,8 +4,8 @@ import type { CSSProperties } from 'react'
 
 import { GardenCard } from '@/components/cards'
 import { Cta } from '@/components/Cta'
-import { Btn, Eyebrow, Icon, pad2, PageHero, SectionHead, Words } from '@/components/ui'
-import { listGuides, listProjects } from '@/lib/queries'
+import { Btn, Eyebrow, Icon, PageHero, PagePhotoGallery, pad2, SectionHead, Words } from '@/components/ui'
+import { getPageContent, listGuides, listProjects } from '@/lib/queries'
 import { PRACTICE_LABELS } from '@/lib/site'
 
 export const revalidate = 300
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 const PRINCIPLES = ['Reciprocal stewardship', 'Ecological responsibility', 'Indigenous sovereignty', 'Sustainable growing practices', 'Respectful knowledge exchange']
 
 export default async function GardensPage() {
-  const [projects, guides] = await Promise.all([listProjects(), listGuides()])
+  const [projects, guides, pageContent] = await Promise.all([listProjects(), listGuides(), getPageContent()])
 
   return (
     <>
@@ -38,6 +38,13 @@ export default async function GardensPage() {
           </Btn>
         </nav>
       </PageHero>
+
+      <PagePhotoGallery
+        photos={pageContent.landGardensGallery}
+        id="land-gallery-title"
+        eyebrow="Land and Gardens photo gallery"
+        title="Growing *together.*"
+      />
 
       <section id="sites" className="wrap sec" aria-labelledby="sites-title">
         <SectionHead eyebrow="Where we grow" id="sites-title" title="Growing *landmarks* for generations." intro="Each site is designed with community and our partners. Details appear here once they’re confirmed." />

@@ -202,6 +202,7 @@ export type PageContentDoc = {
   landGardensGallery?: { image: MediaDoc }[] | null
   foodCultureGallery?: { image: MediaDoc }[] | null
   eventsGallery?: { image: MediaDoc }[] | null
+  getInvolvedImage?: MediaDoc | null
 }
 
 export type HomePageDoc = {

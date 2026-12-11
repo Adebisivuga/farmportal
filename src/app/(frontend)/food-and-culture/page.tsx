@@ -3,8 +3,8 @@ import type { CSSProperties } from 'react'
 
 import { RecipeCard, StoryCard } from '@/components/cards'
 import { Cta } from '@/components/Cta'
-import { Btn, Eyebrow, Marquee, pad2, PageHero, SectionHead, Words } from '@/components/ui'
-import { listRecipes, listStories } from '@/lib/queries'
+import { Btn, Eyebrow, Marquee, pad2, PageHero, PagePhotoGallery, SectionHead, Words } from '@/components/ui'
+import { getPageContent, listRecipes, listStories } from '@/lib/queries'
 
 export const revalidate = 300
 
@@ -22,7 +22,7 @@ const STEPS = [
 ]
 
 export default async function FoodCulturePage() {
-  const [recipes, stories] = await Promise.all([listRecipes(), listStories()])
+  const [recipes, stories, pageContent] = await Promise.all([listRecipes(), listStories(), getPageContent()])
 
   return (
     <>
@@ -45,6 +45,13 @@ export default async function FoodCulturePage() {
           </Btn>
         </nav>
       </PageHero>
+
+      <PagePhotoGallery
+        photos={pageContent.foodCultureGallery}
+        id="food-gallery-title"
+        eyebrow="Food and Culture photo gallery"
+        title="Food, *heritage, and memory.*"
+      />
 
       <Marquee items={['Okra soup', 'Red-red', 'Callaloo', 'Millet porridge']} tilt />
 

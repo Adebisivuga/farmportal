@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import type { CSSProperties } from 'react'
 
 import { Cta } from '@/components/Cta'
-import { Btn, Eyebrow, Marquee, PageHero, pad2, Photo, PhotoCredit, SectionHead, Words } from '@/components/ui'
+import { Btn, Eyebrow, Marquee, PageHero, PagePhotoGallery, pad2, Photo, SectionHead, Words } from '@/components/ui'
 import { getPageContent, listPartners, listPeople, listTopics } from '@/lib/queries'
 import { DESCRIPTION } from '@/lib/site'
 
@@ -38,7 +38,7 @@ export default async function OurRootsPage() {
       <section className="wrap sec" aria-labelledby="why-title">
         <div className="split split--even" style={{ alignItems: 'center' }}>
           <div data-reveal style={{ position: 'relative', aspectRatio: '4 / 5', borderRadius: '2rem', overflow: 'hidden' }}>
-            <Photo tone="clay" art="voices" style={{ position: 'absolute', inset: 0 }} />
+            <Photo media={rootsGallery[0]?.image} tone="clay" art="voices" style={{ position: 'absolute', inset: 0 }} />
           </div>
           <div>
             <Eyebrow>Why we exist</Eyebrow>
@@ -55,25 +55,12 @@ export default async function OurRootsPage() {
         </div>
       </section>
 
-      {rootsGallery.length ? (
-        <section className="wrap sec" aria-labelledby="roots-gallery-title">
-          <SectionHead
-            eyebrow="Our Roots photo gallery"
-            id="roots-gallery-title"
-            title="The work, the land, and *the people.*"
-          />
-          <div className="cols cols--3 mt-10" data-reveal>
-            {rootsGallery.map((item, i) => (
-              <figure key={item.image.id ?? i} style={{ margin: 0 }}>
-                <div style={{ position: 'relative', aspectRatio: '4 / 3', borderRadius: '1.5rem', overflow: 'hidden' }}>
-                  <Photo media={item.image} style={{ position: 'absolute', inset: 0 }} priority={i < 3} />
-                </div>
-                <PhotoCredit media={item.image} />
-              </figure>
-            ))}
-          </div>
-        </section>
-      ) : null}
+      <PagePhotoGallery
+        photos={rootsGallery}
+        id="roots-gallery-title"
+        eyebrow="Our Roots photo gallery"
+        title="The work, the land, and *the people.*"
+      />
 
       <Marquee items={['Land', 'Food', 'Culture', 'Community', 'Heritage']} tone="soil" />
 

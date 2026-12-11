@@ -300,6 +300,36 @@ export const PhotoCredit = ({ media }: { media?: MediaDoc | null }) =>
     </p>
   ) : null
 
+export function PagePhotoGallery({
+  photos,
+  id,
+  eyebrow,
+  title,
+}: {
+  photos?: { image: MediaDoc }[] | null
+  id: string
+  eyebrow: string
+  title: string
+}) {
+  if (!photos?.length) return null
+
+  return (
+    <section className="wrap sec" aria-labelledby={id}>
+      <SectionHead eyebrow={eyebrow} id={id} title={title} />
+      <div className="cols cols--3 mt-10" data-reveal>
+        {photos.map((item, i) => (
+          <figure key={item.image.id ?? i} style={{ margin: 0 }}>
+            <div style={{ position: 'relative', aspectRatio: '4 / 3', borderRadius: '1.5rem', overflow: 'hidden' }}>
+              <Photo media={item.image} style={{ position: 'absolute', inset: 0 }} priority={i < 3} />
+            </div>
+            <PhotoCredit media={item.image} />
+          </figure>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 /* ---------- Sections ---------- */
 
 export function SectionHead({

@@ -1,5 +1,13 @@
 export const SITE_NAME = 'FARE Farms'
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, '')
+/**
+ * Env values pasted into Vercel can carry a trailing newline or slash. Payload adds
+ * serverURL to its CSRF allowlist as-is, and a stray newline there makes it ignore the
+ * admin login cookie on every save ("You are not allowed to perform this action").
+ */
+export const normalizeSiteUrl = (value?: string | null): string =>
+  (value ?? '').trim().replace(/\/+$/, '')
+
+export const SITE_URL = normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL) || 'http://localhost:3000'
 export const POSITIONING = 'Rooted in Ancestral Knowledge. Growing Food Sovereignty.'
 export const DESCRIPTION =
   'FARE Farms connects African-descended agricultural heritage, Indigenous land relationships, cultural foodways, and community-based growing practices to cultivate resilient and connected communities.'
