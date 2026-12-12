@@ -60,7 +60,14 @@ Kor's `FF2020video.mp4` was left out: galleries are image-only and there is no v
 
 ## SEO
 
-Lighthouse (PageSpeed Insights, mobile, 12 December, before the SEO changes) scored SEO 100, Accessibility 100 and Best Practices 100 on the home page and Our Roots. Performance was 95 on the home page and 73 on Our Roots, where full-size photos made the main image take 8.6 s.
+Lighthouse (PageSpeed Insights, mobile, 12 December):
+
+| Page | Performance before → after | Main image shown (LCP) before → after | SEO, Accessibility, Best Practices |
+| --- | --- | --- | --- |
+| Home | 95 → 95 | 2.3 s → 2.8 s (run-to-run variation) | 100 |
+| Our Roots | 73 → 99 | 8.6 s → 1.7 s | 100 |
+
+Search Console (`farefarmscanada@gmail.com`): `https://www.farefarms.com/` verified with the HTML file method, `sitemap.xml` submitted, home page already indexed and re-crawl requested.
 
 - Every page sets its title, description, canonical address and a share card (`src/lib/seo.ts`). The share image is the page's own photo where it has one, otherwise `public/og-default.jpg`.
 - CMS photos go through Next.js image optimization (`src/lib/media.ts`, `Photo` in `src/components/ui.tsx`), so each screen downloads a right-sized copy.
@@ -68,10 +75,9 @@ Lighthouse (PageSpeed Insights, mobile, 12 December, before the SEO changes) sco
 
 ## Open items
 
-- **Menu photo choices:** after `f26b819` is deployed, set Learn, Events and Marketplace in Page content → Menu photos so every link shows a different photo.
 - **Vercel env value:** remove the trailing newline from `NEXT_PUBLIC_SITE_URL` in the Vercel dashboard. The code copes with it, but the stored value is wrong. Don't pipe values with `echo` into `vercel env add`; that is how a newline gets in.
 - **Auto-deploys:** connect the Vercel project to `Adebisivuga/farmportal` (Vercel → Settings → Git) if pushes to `main` should deploy.
-- **Google Search Console:** the property `https://www.farefarms.com/` was added on 12 December under `farefarmscanada@gmail.com`, verified with `public/google1231b98d1343a91c.html`. Keep that file: removing it unverifies the site. The sitemap to submit is `https://www.farefarms.com/sitemap.xml`. A Domain property (DNS TXT record in Cloudflare) would also cover the bare domain once it resolves.
+- **Google Search Console:** keep `public/google1231b98d1343a91c.html`; removing it unverifies the site. Check the Sitemaps and Pages reports in a few days (the sitemap showed "Couldn't fetch" right after submission, which usually clears). A Domain property (DNS TXT record in Cloudflare) would also cover the bare domain once it resolves.
 - **Content:** the Learn library, crops, recipes, stories and events are empty. Publishing Kor's reviewed history articles and grower profiles is the biggest SEO gain left.
 - **Reviewer:** decide whether Kor also gets the Reviewer role or someone else approves articles.
 - **Clean-up:** delete the temporary `handoff-photos` branch on GitHub (it only held Kor's photos for upload). On Adebisi's Mac, `farmportal-live/.handoff-tmp/` and `Downloads/FARE handoff web photos/` hold working copies and can be deleted.
