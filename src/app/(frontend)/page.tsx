@@ -6,7 +6,7 @@ import { JsonLd } from '@/components/JsonLd'
 import { Pollen } from '@/components/Pollen'
 import { SeasonCalendar } from '@/components/SeasonCalendar'
 import { SeedGame } from '@/components/SeedGame'
-import { Btn, Eyebrow, Icon, Marquee, SectionHead, Words } from '@/components/ui'
+import { Btn, Eyebrow, Icon, SectionHead, Words } from '@/components/ui'
 import { getHomePage, getMarketplace, getSiteSettings, listCrops, listEvents, listFeaturedResources, listProjects, listStories } from '@/lib/queries'
 import { DESCRIPTION, RESOURCE_TYPE_LABELS, SITE_NAME, SITE_URL } from '@/lib/site'
 
@@ -18,8 +18,6 @@ const PILLARS = [
   { verb: 'Preserve', text: 'Care for the land.', cta: 'Land stewardship', href: '/land-and-gardens#stewardship' },
   { verb: 'Share', text: 'Build community.', cta: 'Events & community', href: '/events' },
 ]
-
-const FOCUS = ['Agricultural Knowledge', 'Food Sovereignty', 'Cultural Preservation', 'Community Stewardship']
 
 /** Sprouts along the horizon of the placeholder hero scene. */
 const HorizonCrops = () => (
@@ -115,8 +113,6 @@ export default async function HomePage() {
           <span className="sr-only">Scroll to introduction</span>
         </a>
       </section>
-
-      <Marquee items={FOCUS} tilt />
 
       {/* Our roots run deep + Learn. Grow. Preserve. Share. */}
       <section id="roots" className="wrap sec" aria-labelledby="roots-title">
