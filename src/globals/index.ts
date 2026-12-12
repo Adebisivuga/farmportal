@@ -1,7 +1,8 @@
-import type { GlobalConfig } from 'payload'
+import type { Field, GlobalConfig } from 'payload'
 
 import { anyone, isAdmin } from '@/access/roles'
 import { revalidateGlobal } from '@/hooks/revalidate'
+import { MENU, MENU_PHOTO_FIELDS } from '@/lib/site'
 
 export const LAND_ACKNOWLEDGMENT =
   'We acknowledge that we grow on the unceded traditional territories of the xʷməθkʷəy̓əm (Musqueam), Sḵwx̱wú7mesh (Squamish), and səlilwətaɬ (Tsleil-Waututh) Nations.'
@@ -122,6 +123,23 @@ export const PageContent: GlobalConfig = {
       fields: [{ name: 'image', type: 'upload', relationTo: 'media', required: true }],
     },
     { name: 'getInvolvedImage', label: 'Get Involved featured image', type: 'upload', relationTo: 'media' },
+    {
+      type: 'collapsible',
+      label: 'Menu photos',
+      admin: { initCollapsed: true },
+      fields: MENU.map(
+        (item): Field => ({
+          name: MENU_PHOTO_FIELDS[item.href],
+          label: item.label,
+          type: 'upload',
+          relationTo: 'media',
+          admin: {
+            description:
+              'Shown beside this link in the pop-out menu. Leave empty to use the first photo of the page’s gallery (Home and Learn: the home hero image).',
+          },
+        }),
+      ),
+    },
   ],
 }
 

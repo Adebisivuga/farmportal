@@ -7,7 +7,8 @@ import type { ReactNode } from 'react'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { Motion } from '@/components/Motion'
-import { getHomePage, getSiteSettings } from '@/lib/queries'
+import { buildMenuPhotos } from '@/lib/menuPhotos'
+import { getHomePage, getPageContent, getSiteSettings } from '@/lib/queries'
 import { DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site'
 import './globals.css'
 
@@ -25,7 +26,7 @@ export const viewport: Viewport = { themeColor: '#1F4D35' }
 
 export default async function FrontendLayout({ children }: { children: ReactNode }) {
   const plausible = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN
-  const [settings, home] = await Promise.all([getSiteSettings(), getHomePage()])
+  const [settings, home, pageContent] = await Promise.all([getSiteSettings(), getHomePage(), getPageContent()])
   return (
     <html lang="en-CA" className={`${bricolage.variable} ${inter.variable}`}>
       <body>
@@ -46,7 +47,7 @@ export default async function FrontendLayout({ children }: { children: ReactNode
         <Header
           email={settings.contactEmail}
           place={settings.gardenName ? `${settings.gardenName}` : 'Vancouver, BC'}
-          menuImage={home.heroImage}
+          menuPhotos={buildMenuPhotos(home, pageContent)}
         />
         <main id="main">{children}</main>
         <Footer />

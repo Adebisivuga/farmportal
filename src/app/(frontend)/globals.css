@@ -1167,6 +1167,20 @@ textarea {
     display: block;
   }
 }
+.menu__photo {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.menu__photo.is-active {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu__photo {
+    transition: none;
+  }
+}
 .menu__caption {
   position: absolute;
   inset-inline: 0;

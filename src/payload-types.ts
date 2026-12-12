@@ -1863,6 +1863,14 @@ export interface PageContent {
       }[]
     | null;
   getInvolvedImage?: (number | null) | Media;
+  menuPhotoHome?: (number | null) | Media;
+  menuPhotoOurRoots?: (number | null) | Media;
+  menuPhotoLearn?: (number | null) | Media;
+  menuPhotoLandGardens?: (number | null) | Media;
+  menuPhotoFoodCulture?: (number | null) | Media;
+  menuPhotoEvents?: (number | null) | Media;
+  menuPhotoMarketplace?: (number | null) | Media;
+  menuPhotoGetInvolved?: (number | null) | Media;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1959,6 +1967,14 @@ export interface PageContentSelect<T extends boolean = true> {
         id?: T;
       };
   getInvolvedImage?: T;
+  menuPhotoHome?: T;
+  menuPhotoOurRoots?: T;
+  menuPhotoLearn?: T;
+  menuPhotoLandGardens?: T;
+  menuPhotoFoodCulture?: T;
+  menuPhotoEvents?: T;
+  menuPhotoMarketplace?: T;
+  menuPhotoGetInvolved?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

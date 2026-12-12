@@ -12,10 +12,20 @@ export function initMenu(header: HTMLElement): MenuApi | null {
   const label = button.querySelector('[data-menu-label]')
   const caption = panel.querySelector('[data-menu-caption]')
   const defaultCaption = caption?.textContent ?? ''
+  const photos = () => Array.from(panel.querySelectorAll<HTMLElement>('[data-menu-photo]'))
+  const activePhoto = () => photos().find((p) => p.classList.contains('is-active'))?.dataset.menuPhoto ?? null
+  // Fade to the photo for one menu link; links without their own photo leave the current one showing.
+  const showPhoto = (href: string | null) => {
+    const all = photos()
+    if (!href || !all.some((p) => p.dataset.menuPhoto === href)) return
+    all.forEach((p) => p.classList.toggle('is-active', p.dataset.menuPhoto === href))
+  }
+  let openedOn: string | null = null
 
   const isOpen = () => !panel.hidden
 
   const open = () => {
+    openedOn = activePhoto()
     panel.hidden = false
     header.setAttribute('data-open', '')
     button.setAttribute('aria-expanded', 'true')
@@ -32,6 +42,7 @@ export function initMenu(header: HTMLElement): MenuApi | null {
     if (label) label.textContent = 'Menu'
     document.documentElement.classList.remove('menu-open')
     if (caption) caption.textContent = defaultCaption
+    showPhoto(openedOn)
     if (restoreFocus) button.focus({ preventScroll: true })
   }
 
@@ -63,7 +74,9 @@ export function initMenu(header: HTMLElement): MenuApi | null {
 
   const onPreview = (e: Event) => {
     const link = (e.target as HTMLElement).closest<HTMLElement>('[data-blurb]')
-    if (link && caption) caption.textContent = link.getAttribute('data-blurb')
+    if (!link) return
+    if (caption) caption.textContent = link.getAttribute('data-blurb')
+    showPhoto(link.getAttribute('href'))
   }
 
   const onClick = (e: MouseEvent) => {

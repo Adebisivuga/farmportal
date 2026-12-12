@@ -35,6 +35,22 @@ export const MENU = [
   { label: 'Get Involved', href: '/get-involved', blurb: 'Volunteer, partner or share your knowledge' },
 ] as const
 
+export type MenuHref = (typeof MENU)[number]['href']
+
+/** Page content field (Menu photos) holding the photo shown beside each menu link. */
+export const MENU_PHOTO_FIELDS = {
+  '/': 'menuPhotoHome',
+  '/our-roots': 'menuPhotoOurRoots',
+  '/learn': 'menuPhotoLearn',
+  '/land-and-gardens': 'menuPhotoLandGardens',
+  '/food-and-culture': 'menuPhotoFoodCulture',
+  '/events': 'menuPhotoEvents',
+  '/marketplace': 'menuPhotoMarketplace',
+  '/get-involved': 'menuPhotoGetInvolved',
+} as const satisfies Record<MenuHref, string>
+
+export type MenuPhotoField = (typeof MENU_PHOTO_FIELDS)[MenuHref]
+
 export const RESOURCE_TYPE_LABELS: Record<string, string> = {
   article: 'Heritage article',
   guide: 'Guide',

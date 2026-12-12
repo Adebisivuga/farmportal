@@ -4,6 +4,8 @@
  */
 import type { DefaultTypedEditorState } from '@payloadcms/richtext-lexical'
 
+import type { MenuPhotoField } from './site'
+
 export type RichTextValue = DefaultTypedEditorState | null | undefined
 
 export type MediaDoc = {
@@ -203,7 +205,7 @@ export type PageContentDoc = {
   foodCultureGallery?: { image: MediaDoc }[] | null
   eventsGallery?: { image: MediaDoc }[] | null
   getInvolvedImage?: MediaDoc | null
-}
+} & Partial<Record<MenuPhotoField, MediaDoc | null>>
 
 export type HomePageDoc = {
   headline?: 'culture' | 'ancestral' | null
