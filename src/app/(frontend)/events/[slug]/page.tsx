@@ -9,6 +9,7 @@ import { RichText } from '@/components/RichText'
 import { Btn, Icon, PageHero } from '@/components/ui'
 import { fullDate, isPast, timeRange } from '@/lib/format'
 import { getEvent } from '@/lib/queries'
+import { pageMetadata } from '@/lib/seo'
 import { absoluteUrl, EVENT_CATEGORY_LABELS } from '@/lib/site'
 
 export const revalidate = 120
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { slug } = await params
   const e = await getEvent(slug)
   if (!e) return { title: 'Not found' }
-  return { title: e.title, description: e.summary, alternates: { canonical: `/events/${e.slug}` } }
+  return pageMetadata({ title: e.title, description: e.summary, path: `/events/${e.slug}` })
 }
 
 export default async function EventPage({ params }: { params: Params }) {

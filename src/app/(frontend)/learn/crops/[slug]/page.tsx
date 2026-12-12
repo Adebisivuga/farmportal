@@ -9,6 +9,7 @@ import { ProvenanceCard, SourcesList } from '@/components/Provenance'
 import { RichText } from '@/components/RichText'
 import { Eyebrow, Icon, pad2, PageHero, Photo, PhotoCredit } from '@/components/ui'
 import { getCrop, listCrops } from '@/lib/queries'
+import { pageMetadata } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/site'
 
 export const revalidate = 300
@@ -19,11 +20,12 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { slug } = await params
   const crop = await getCrop(slug)
   if (!crop) return { title: 'Not found' }
-  return {
+  return pageMetadata({
     title: `${crop.name} (${crop.scientificName})`,
     description: crop.summary,
-    alternates: { canonical: `/learn/crops/${crop.slug}` },
-  }
+    path: `/learn/crops/${crop.slug}`,
+    image: crop.heroImage,
+  })
 }
 
 const SEASON_LABEL: Record<string, string> = { warm: 'Warm-season annual', cool: 'Cool-season', perennial: 'Perennial' }

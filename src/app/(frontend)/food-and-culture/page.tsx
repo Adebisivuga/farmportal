@@ -5,13 +5,18 @@ import { RecipeCard, StoryCard } from '@/components/cards'
 import { Cta } from '@/components/Cta'
 import { Btn, Eyebrow, Marquee, pad2, PageHero, PagePhotoGallery, SectionHead, Words } from '@/components/ui'
 import { getPageContent, listRecipes, listStories } from '@/lib/queries'
+import { pageMetadata } from '@/lib/seo'
 
 export const revalidate = 300
 
-export const metadata: Metadata = {
-  title: 'Food & Culture',
-  description: 'Ancestral recipes, African and diasporic food traditions, oral histories, and cultural storytelling.',
-  alternates: { canonical: '/food-and-culture' },
+export async function generateMetadata(): Promise<Metadata> {
+  const pageContent = await getPageContent()
+  return pageMetadata({
+    title: 'Food & Culture',
+    description: 'Ancestral recipes, African and diasporic food traditions, oral histories, and cultural storytelling.',
+    path: '/food-and-culture',
+    image: pageContent.foodCultureGallery?.[0]?.image,
+  })
 }
 
 const STEPS = [

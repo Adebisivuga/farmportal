@@ -5,11 +5,16 @@ import { Cta } from '@/components/Cta'
 import { ContributeForm, VolunteerForm } from '@/components/forms/Forms'
 import { Btn, Eyebrow, Icon, type IconName, pad2, PageHero, Photo, PhotoCredit, Words } from '@/components/ui'
 import { getPageContent, getSiteSettings } from '@/lib/queries'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Get Involved',
-  description: 'Volunteer on the land, partner with FARE Farms, or contribute recipes, stories and growing knowledge.',
-  alternates: { canonical: '/get-involved' },
+export async function generateMetadata(): Promise<Metadata> {
+  const pageContent = await getPageContent()
+  return pageMetadata({
+    title: 'Get Involved',
+    description: 'Volunteer on the land, partner with FARE Farms, or contribute recipes, stories and growing knowledge.',
+    path: '/get-involved',
+    image: pageContent.getInvolvedImage,
+  })
 }
 
 const PATHS: { label: string; href: string; icon: IconName }[] = [

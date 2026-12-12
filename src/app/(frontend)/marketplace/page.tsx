@@ -4,14 +4,16 @@ import type { CSSProperties } from 'react'
 import { ProducerForm, SubscribeForm } from '@/components/forms/Forms'
 import { Eyebrow, pad2, PageHero, SectionHead, Words } from '@/components/ui'
 import { getMarketplace } from '@/lib/queries'
+import { pageMetadata } from '@/lib/seo'
 
 export const revalidate = 300
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Marketplace — coming soon',
-  description: 'A community-rooted marketplace for culturally meaningful foods, seeds, growing supplies, learning resources, and products from local growers and makers.',
-  alternates: { canonical: '/marketplace' },
-}
+  description:
+    'A community-rooted marketplace for culturally meaningful foods, seeds, growing supplies, learning resources, and products from local growers and makers.',
+  path: '/marketplace',
+})
 
 const PHASES = [
   { n: '1', title: 'Coming soon', text: 'Marketplace updates sign-up and producer interest.' },

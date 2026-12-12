@@ -4,14 +4,19 @@ import type { CSSProperties } from 'react'
 import { Cta } from '@/components/Cta'
 import { Btn, Eyebrow, Marquee, PageHero, PagePhotoGallery, pad2, Photo, SectionHead, Words } from '@/components/ui'
 import { getPageContent, listPartners, listPeople, listTopics } from '@/lib/queries'
+import { pageMetadata } from '@/lib/seo'
 import { DESCRIPTION } from '@/lib/site'
 
 export const revalidate = 300
 
-export const metadata: Metadata = {
-  title: 'Our Roots',
-  description: DESCRIPTION,
-  alternates: { canonical: '/our-roots' },
+export async function generateMetadata(): Promise<Metadata> {
+  const pageContent = await getPageContent()
+  return pageMetadata({
+    title: 'Our Roots',
+    description: 'Why FARE Farms exists: land holds memory, and we help communities return to it. Our values, our community and the Black growers who shaped the soil.',
+    path: '/our-roots',
+    image: pageContent.rootsGallery?.[0]?.image,
+  })
 }
 
 const VALUES = [
@@ -38,7 +43,7 @@ export default async function OurRootsPage() {
       <section className="wrap sec" aria-labelledby="why-title">
         <div className="split split--even" style={{ alignItems: 'center' }}>
           <div data-reveal style={{ position: 'relative', aspectRatio: '4 / 5', borderRadius: '2rem', overflow: 'hidden' }}>
-            <Photo media={rootsGallery[0]?.image} tone="clay" art="voices" style={{ position: 'absolute', inset: 0 }} />
+            <Photo media={rootsGallery[0]?.image} tone="clay" art="voices" priority style={{ position: 'absolute', inset: 0 }} />
           </div>
           <div>
             <Eyebrow>Why we exist</Eyebrow>

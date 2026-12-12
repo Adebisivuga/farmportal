@@ -2,12 +2,14 @@ import type { Metadata } from 'next'
 
 import { PageHero } from '@/components/ui'
 import { getSiteSettings } from '@/lib/queries'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Accessibility',
-  description: 'Our commitment to an accessible website and gardens.',
-  alternates: { canonical: '/accessibility' },
-}
+  description:
+    'Our commitment to an accessible website and gardens.',
+  path: '/accessibility',
+})
 
 export default async function AccessibilityPage() {
   const settings = await getSiteSettings()

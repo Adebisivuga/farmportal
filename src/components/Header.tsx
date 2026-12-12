@@ -87,7 +87,14 @@ export function Header({
                   className={`menu__photo${item.href === activeHref ? ' is-active' : ''}`}
                   data-menu-photo={item.href}
                 >
-                  <Photo media={menuPhotos?.[item.href]} tone="leaf" art="sprout" label={false} style={{ position: 'absolute', inset: 0 }} />
+                  <Photo
+                    media={menuPhotos?.[item.href]}
+                    tone="leaf"
+                    art="sprout"
+                    label={false}
+                    sizes="34vw"
+                    style={{ position: 'absolute', inset: 0 }}
+                  />
                 </div>
               ))}
               <p className="menu__caption" data-menu-caption>

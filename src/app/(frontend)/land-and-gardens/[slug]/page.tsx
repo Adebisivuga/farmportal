@@ -10,6 +10,7 @@ import { RichText } from '@/components/RichText'
 import { Btn, Eyebrow, pad2, PageHero, Photo, PhotoCredit, SectionHead } from '@/components/ui'
 import { shortDate } from '@/lib/format'
 import { getProject, listEvents } from '@/lib/queries'
+import { pageMetadata } from '@/lib/seo'
 import { absoluteUrl, PROJECT_STATUS_LABELS } from '@/lib/site'
 
 export const revalidate = 300
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { slug } = await params
   const p = await getProject(slug)
   if (!p) return { title: 'Not found' }
-  return { title: p.name, description: p.summary, alternates: { canonical: `/land-and-gardens/${p.slug}` } }
+  return pageMetadata({ title: p.name, description: p.summary, path: `/land-and-gardens/${p.slug}`, image: p.heroImage })
 }
 
 const PHASE: Record<string, { label: string; tag: string }> = {

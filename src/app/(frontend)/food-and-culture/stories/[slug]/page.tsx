@@ -5,6 +5,7 @@ import type { CSSProperties } from 'react'
 import { RichText } from '@/components/RichText'
 import { PageHero, Photo, PhotoCredit } from '@/components/ui'
 import { getStory } from '@/lib/queries'
+import { pageMetadata } from '@/lib/seo'
 
 export const revalidate = 300
 
@@ -14,7 +15,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { slug } = await params
   const s = await getStory(slug)
   if (!s) return { title: 'Not found' }
-  return { title: s.title, description: s.summary, alternates: { canonical: `/food-and-culture/stories/${s.slug}` } }
+  return pageMetadata({ title: s.title, description: s.summary, path: `/food-and-culture/stories/${s.slug}`, image: s.image })
 }
 
 export default async function StoryPage({ params }: { params: Params }) {

@@ -5,12 +5,17 @@ import { EventRow } from '@/components/cards'
 import { Cta } from '@/components/Cta'
 import { Btn, PageHero, PagePhotoGallery, SectionHead } from '@/components/ui'
 import { getPageContent, listEvents } from '@/lib/queries'
+import { pageMetadata } from '@/lib/seo'
 import { EVENT_CATEGORY_LABELS } from '@/lib/site'
 
-export const metadata: Metadata = {
-  title: 'Events & Community',
-  description: 'Workshops, harvest feasts, volunteer days, and youth labs — there’s always a reason to gather on the land.',
-  alternates: { canonical: '/events' },
+export async function generateMetadata(): Promise<Metadata> {
+  const pageContent = await getPageContent()
+  return pageMetadata({
+    title: 'Events & Community',
+    description: 'Workshops, harvest feasts, volunteer days, and youth labs — there’s always a reason to gather on the land.',
+    path: '/events',
+    image: pageContent.eventsGallery?.[0]?.image,
+  })
 }
 
 type SearchParams = Promise<{ category?: string; past?: string }>

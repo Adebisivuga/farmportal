@@ -1,3 +1,5 @@
+import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import type { CSSProperties } from 'react'
 
@@ -8,6 +10,8 @@ import { SeasonCalendar } from '@/components/SeasonCalendar'
 import { SeedGame } from '@/components/SeedGame'
 import { Btn, Eyebrow, Icon, SectionHead, Words } from '@/components/ui'
 import { getHomePage, getMarketplace, getSiteSettings, listCrops, listEvents, listFeaturedResources, listProjects, listStories } from '@/lib/queries'
+import { mediaImage } from '@/lib/media'
+import { pageMetadata } from '@/lib/seo'
 import { DESCRIPTION, RESOURCE_TYPE_LABELS, SITE_NAME, SITE_URL } from '@/lib/site'
 
 export const revalidate = 300
@@ -38,6 +42,11 @@ const HorizonCrops = () => (
   </svg>
 )
 
+export async function generateMetadata(): Promise<Metadata> {
+  const home = await getHomePage()
+  return pageMetadata({ path: '/', image: home.heroImage })
+}
+
 export default async function HomePage() {
   const [home, settings, market, crops, resources, projects, events, stories] = await Promise.all([
     getHomePage(),
@@ -49,6 +58,7 @@ export default async function HomePage() {
     listEvents({ limit: 3 }),
     listStories(),
   ])
+  const heroImg = mediaImage(home.heroImage?.url)
   const ancestral = home.headline === 'ancestral'
   const lines = ancestral ? ['Rooted in', 'Ancestral Knowledge.', 'Growing Food Sovereignty.'] : ['Rooted in Culture.', 'Growing Our Future.']
 
@@ -69,9 +79,17 @@ export default async function HomePage() {
       {/* Hero */}
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero__bg" aria-hidden="true">
-          {home.heroImage?.url ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={home.heroImage.url} alt="" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+          {heroImg ? (
+            <Image
+              src={heroImg.src}
+              unoptimized={heroImg.unoptimized}
+              alt=""
+              fill
+              sizes="100vw"
+              preload
+              fetchPriority="high"
+              style={{ objectFit: 'cover' }}
+            />
           ) : (
             <div className="scene">
               <div className="scene__sun" />

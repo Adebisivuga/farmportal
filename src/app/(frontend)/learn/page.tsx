@@ -7,14 +7,15 @@ import { Cta } from '@/components/Cta'
 import { SeasonCalendar } from '@/components/SeasonCalendar'
 import { Btn, Eyebrow, Icon, PageHero, SectionHead, Words } from '@/components/ui'
 import { listCrops, listTopics, searchLibrary } from '@/lib/queries'
+import { pageMetadata } from '@/lib/seo'
 import { RESOURCE_TYPE_LABELS } from '@/lib/site'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Knowledge Library',
   description:
     'Learn about African farming traditions, culturally significant crops, ancestral food practices, sustainable agriculture, and the connections between land, food, history, and identity.',
-  alternates: { canonical: '/learn' },
-}
+  path: '/learn',
+})
 
 type SearchParams = Promise<{ q?: string; topic?: string; type?: string }>
 

@@ -2,6 +2,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import type { CSSProperties, ReactNode } from 'react'
 
+import { mediaImage } from '@/lib/media'
 import type { MediaDoc } from '@/lib/types'
 import { Pollen } from './Pollen'
 
@@ -253,6 +254,7 @@ export function Photo({
   label = true,
   className = '',
   priority,
+  sizes = '(min-width: 1024px) 50vw, 100vw',
   style,
 }: {
   media?: MediaDoc | null
@@ -260,14 +262,25 @@ export function Photo({
   art?: PhotoArt
   label?: boolean
   className?: string
+  /** The page's main (LCP) image: preload it instead of lazy-loading. */
   priority?: boolean
+  /** How wide the photo is shown, so the browser downloads a right-sized copy. */
+  sizes?: string
   style?: CSSProperties
 }) {
+  const img = mediaImage(media?.url)
   return (
     <div className={`photo photo--${tone} ${className}`} style={style}>
-      {media?.url ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={media.url} alt={media.alt ?? ''} loading={priority ? 'eager' : 'lazy'} decoding="async" />
+      {img ? (
+        <Image
+          src={img.src}
+          unoptimized={img.unoptimized}
+          alt={media?.alt ?? ''}
+          fill
+          sizes={sizes}
+          preload={priority}
+          loading={priority ? 'eager' : 'lazy'}
+        />
       ) : (
         <div className="photo__ph" aria-hidden="true">
           <div className="furrows" />
@@ -320,7 +333,11 @@ export function PagePhotoGallery({
         {photos.map((item, i) => (
           <figure key={item.image.id ?? i} style={{ margin: 0 }}>
             <div style={{ position: 'relative', aspectRatio: '4 / 3', borderRadius: '1.5rem', overflow: 'hidden' }}>
-              <Photo media={item.image} style={{ position: 'absolute', inset: 0 }} priority={i < 3} />
+              <Photo
+                media={item.image}
+                style={{ position: 'absolute', inset: 0 }}
+                sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 100vw"
+              />
             </div>
             <PhotoCredit media={item.image} />
           </figure>

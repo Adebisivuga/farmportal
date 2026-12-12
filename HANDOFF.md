@@ -24,6 +24,7 @@ FARE Farms is an Afro-Indigenous-centred agricultural heritage and land stewards
 | Removed the scrolling focus band under the home hero | `9175943` |
 | Menu panel shows a real photo instead of the sprout placeholder | `5212b10` |
 | Each menu link has its own photo, editable under Page content → Menu photos (migration `20261212_163000`) | `f26b819` |
+| SEO: share cards with each page's own photo, home canonical, own Our Roots description, CMS photos resized per screen, descriptive alt text for the 44 library photos (data migration `20261212_180000`) | see `git log` |
 
 ### The admin-save bug
 
@@ -57,13 +58,21 @@ Media has 49 items: the 44-photo FF Photos library (HEIC files were converted to
 
 Kor's `FF2020video.mp4` was left out: galleries are image-only and there is no video section. To share a video, link it from an article's **Video URL** field.
 
+## SEO
+
+Lighthouse (PageSpeed Insights, mobile, 12 December, before the SEO changes) scored SEO 100, Accessibility 100 and Best Practices 100 on the home page and Our Roots. Performance was 95 on the home page and 73 on Our Roots, where full-size photos made the main image take 8.6 s.
+
+- Every page sets its title, description, canonical address and a share card (`src/lib/seo.ts`). The share image is the page's own photo where it has one, otherwise `public/og-default.jpg`.
+- CMS photos go through Next.js image optimization (`src/lib/media.ts`, `Photo` in `src/components/ui.tsx`), so each screen downloads a right-sized copy.
+- The sitemap lists the 11 main pages; articles, crops, recipes, stories and events join it automatically once published.
+
 ## Open items
 
 - **Menu photo choices:** after `f26b819` is deployed, set Learn, Events and Marketplace in Page content → Menu photos so every link shows a different photo.
 - **Vercel env value:** remove the trailing newline from `NEXT_PUBLIC_SITE_URL` in the Vercel dashboard. The code copes with it, but the stored value is wrong. Don't pipe values with `echo` into `vercel env add`; that is how a newline gets in.
 - **Auto-deploys:** connect the Vercel project to `Adebisivuga/farmportal` (Vercel → Settings → Git) if pushes to `main` should deploy.
-- **Image sizes:** Media has no resized versions, so galleries and the menu load full-size photos of about 1 MB each. Adding `imageSizes` to the Media collection would speed pages up.
-- **Alt text:** the 44 library photos have generic alt text ("FARE Farms garden and land photograph"). Describe each one, starting with the photos used in galleries.
+- **Google Search Console:** verify `farefarms.com` (a DNS TXT record in Cloudflare) and submit `https://www.farefarms.com/sitemap.xml`. Nothing confirms Google has indexed the site yet, and other businesses use the name "Fare Farms".
+- **Content:** the Learn library, crops, recipes, stories and events are empty. Publishing Kor's reviewed history articles and grower profiles is the biggest SEO gain left.
 - **Reviewer:** decide whether Kor also gets the Reviewer role or someone else approves articles.
 - **Clean-up:** delete the temporary `handoff-photos` branch on GitHub (it only held Kor's photos for upload). On Adebisi's Mac, `farmportal-live/.handoff-tmp/` and `Downloads/FARE handoff web photos/` hold working copies and can be deleted.
 

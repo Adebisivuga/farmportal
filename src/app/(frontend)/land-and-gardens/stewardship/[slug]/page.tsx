@@ -6,6 +6,7 @@ import type { CSSProperties } from 'react'
 import { ProvenanceCard, SourcesList } from '@/components/Provenance'
 import { Eyebrow, Icon, pad2, PageHero } from '@/components/ui'
 import { getGuide } from '@/lib/queries'
+import { pageMetadata } from '@/lib/seo'
 import { PRACTICE_LABELS } from '@/lib/site'
 
 export const revalidate = 300
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { slug } = await params
   const g = await getGuide(slug)
   if (!g) return { title: 'Not found' }
-  return { title: g.title, description: g.summary, alternates: { canonical: `/land-and-gardens/stewardship/${g.slug}` } }
+  return pageMetadata({ title: g.title, description: g.summary, path: `/land-and-gardens/stewardship/${g.slug}` })
 }
 
 export default async function GuidePage({ params }: { params: Params }) {

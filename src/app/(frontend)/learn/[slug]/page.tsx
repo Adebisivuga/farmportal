@@ -8,6 +8,7 @@ import { ProvenanceCard, SourcesList } from '@/components/Provenance'
 import { RichText } from '@/components/RichText'
 import { Btn, Eyebrow, Icon, PageHero, Photo, PhotoCredit } from '@/components/ui'
 import { getResource } from '@/lib/queries'
+import { pageMetadata } from '@/lib/seo'
 import { absoluteUrl, RESOURCE_TYPE_LABELS } from '@/lib/site'
 
 export const revalidate = 300
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { slug } = await params
   const r = await getResource(slug)
   if (!r) return { title: 'Not found' }
-  return { title: r.title, description: r.summary, alternates: { canonical: `/learn/${r.slug}` } }
+  return pageMetadata({ title: r.title, description: r.summary, path: `/learn/${r.slug}`, image: r.heroImage })
 }
 
 /** Turns a YouTube or Vimeo link into an embeddable, privacy-enhanced URL. */

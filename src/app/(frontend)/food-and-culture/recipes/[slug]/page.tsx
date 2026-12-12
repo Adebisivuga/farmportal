@@ -7,6 +7,7 @@ import { JsonLd } from '@/components/JsonLd'
 import { RichText } from '@/components/RichText'
 import { Eyebrow, pad2, PageHero, Photo, PhotoCredit } from '@/components/ui'
 import { getRecipe } from '@/lib/queries'
+import { pageMetadata } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/site'
 
 export const revalidate = 300
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { slug } = await params
   const r = await getRecipe(slug)
   if (!r) return { title: 'Not found' }
-  return { title: r.title, description: r.summary, alternates: { canonical: `/food-and-culture/recipes/${r.slug}` } }
+  return pageMetadata({ title: r.title, description: r.summary, path: `/food-and-culture/recipes/${r.slug}`, image: r.image })
 }
 
 export default async function RecipePage({ params }: { params: Params }) {

@@ -9,6 +9,7 @@ import { Header } from '@/components/Header'
 import { Motion } from '@/components/Motion'
 import { buildMenuPhotos } from '@/lib/menuPhotos'
 import { getHomePage, getPageContent, getSiteSettings } from '@/lib/queries'
+import { DEFAULT_SHARE_IMAGE } from '@/lib/seo'
 import { DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site'
 import './globals.css'
 
@@ -19,7 +20,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: `${SITE_NAME} — Rooted in Ancestral Knowledge. Growing Food Sovereignty.`, template: `%s — ${SITE_NAME}` },
   description: DESCRIPTION,
-  openGraph: { siteName: SITE_NAME, type: 'website', locale: 'en_CA' },
+  openGraph: { siteName: SITE_NAME, type: 'website', locale: 'en_CA', images: [DEFAULT_SHARE_IMAGE] },
+  twitter: { card: 'summary_large_image', images: [DEFAULT_SHARE_IMAGE.url] },
 }
 
 export const viewport: Viewport = { themeColor: '#1F4D35' }

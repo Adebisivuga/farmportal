@@ -4,14 +4,16 @@ import { CropCard } from '@/components/cards'
 import { Cta } from '@/components/Cta'
 import { Btn, PageHero } from '@/components/ui'
 import { listCrops } from '@/lib/queries'
+import { pageMetadata } from '@/lib/seo'
 
 export const revalidate = 300
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Heritage crop directory',
-  description: 'Profiles of culturally significant crops — history, regional names, coastal BC growing advice, culinary uses and seed saving.',
-  alternates: { canonical: '/learn/crops' },
-}
+  description:
+    'Profiles of culturally significant crops — history, regional names, coastal BC growing advice, culinary uses and seed saving.',
+  path: '/learn/crops',
+})
 
 export default async function CropsPage() {
   const crops = await listCrops()

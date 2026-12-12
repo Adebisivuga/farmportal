@@ -6,14 +6,19 @@ import { GardenCard } from '@/components/cards'
 import { Cta } from '@/components/Cta'
 import { Btn, Eyebrow, Icon, PageHero, PagePhotoGallery, pad2, SectionHead, Words } from '@/components/ui'
 import { getPageContent, listGuides, listProjects } from '@/lib/queries'
+import { pageMetadata } from '@/lib/seo'
 import { PRACTICE_LABELS } from '@/lib/site'
 
 export const revalidate = 300
 
-export const metadata: Metadata = {
-  title: 'Land & Gardens',
-  description: 'Our growing spaces support hands-on education, intergenerational learning, ecological care, and cultural connection.',
-  alternates: { canonical: '/land-and-gardens' },
+export async function generateMetadata(): Promise<Metadata> {
+  const pageContent = await getPageContent()
+  return pageMetadata({
+    title: 'Land & Gardens',
+    description: 'Our growing spaces support hands-on education, intergenerational learning, ecological care, and cultural connection.',
+    path: '/land-and-gardens',
+    image: pageContent.landGardensGallery?.[0]?.image,
+  })
 }
 
 const PRINCIPLES = ['Reciprocal stewardship', 'Ecological responsibility', 'Indigenous sovereignty', 'Sustainable growing practices', 'Respectful knowledge exchange']

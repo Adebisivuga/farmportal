@@ -2,12 +2,14 @@ import type { Metadata } from 'next'
 
 import { PageHero } from '@/components/ui'
 import { getSiteSettings } from '@/lib/queries'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Privacy notice',
-  description: 'How FARE Farms collects, uses and protects the information you share with us.',
-  alternates: { canonical: '/privacy' },
-}
+  description:
+    'How FARE Farms collects, uses and protects the information you share with us.',
+  path: '/privacy',
+})
 
 /**
  * A plain-language starting point. Have it reviewed against BC's PIPA (and PIPEDA where it applies)
