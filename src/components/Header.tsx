@@ -6,13 +6,23 @@ import { type CSSProperties, useEffect, useRef } from 'react'
 
 import { initMenu, type MenuApi } from '@/lib/enhance/menu'
 import { MENU, NAV, POSITIONING } from '@/lib/site'
+import type { MediaDoc } from '@/lib/types'
 import { Icon, Logo, Photo } from './ui'
 
 const isCurrent = (pathname: string, href: string) => (href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`))
 
 const DEFAULT_CAPTION = 'Afro-Indigenous agricultural heritage, growing on the coast.'
 
-export function Header({ email = 'hello@farefarms.ca', place = 'Vancouver, BC' }: { email?: string; place?: string }) {
+export function Header({
+  email = 'hello@farefarms.ca',
+  place = 'Vancouver, BC',
+  menuImage,
+}: {
+  email?: string
+  place?: string
+  /** Photo beside the menu links (the Home page hero image); the sprout panel shows until one is set. */
+  menuImage?: MediaDoc | null
+}) {
   const pathname = usePathname() || '/'
   const ref = useRef<HTMLElement>(null)
   const menu = useRef<MenuApi | null>(null)
@@ -70,7 +80,7 @@ export function Header({ email = 'hello@farefarms.ca', place = 'Vancouver, BC' }
         <div className="grain" style={{ minHeight: '100%' }}>
           <div className="menu__inner">
             <div className="menu__visual" aria-hidden="true">
-              <Photo tone="leaf" art="sprout" label={false} style={{ position: 'absolute', inset: 0 }} />
+              <Photo media={menuImage} tone="leaf" art="sprout" label={false} style={{ position: 'absolute', inset: 0 }} />
               <p className="menu__caption" data-menu-caption>
                 {DEFAULT_CAPTION}
               </p>
