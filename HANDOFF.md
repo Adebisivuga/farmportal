@@ -71,7 +71,7 @@ Lighthouse (PageSpeed Insights, mobile, 12 December, before the SEO changes) sco
 - **Menu photo choices:** after `f26b819` is deployed, set Learn, Events and Marketplace in Page content → Menu photos so every link shows a different photo.
 - **Vercel env value:** remove the trailing newline from `NEXT_PUBLIC_SITE_URL` in the Vercel dashboard. The code copes with it, but the stored value is wrong. Don't pipe values with `echo` into `vercel env add`; that is how a newline gets in.
 - **Auto-deploys:** connect the Vercel project to `Adebisivuga/farmportal` (Vercel → Settings → Git) if pushes to `main` should deploy.
-- **Google Search Console:** verify `farefarms.com` (a DNS TXT record in Cloudflare) and submit `https://www.farefarms.com/sitemap.xml`. Nothing confirms Google has indexed the site yet, and other businesses use the name "Fare Farms".
+- **Google Search Console:** the property `https://www.farefarms.com/` was added on 12 December under `farefarmscanada@gmail.com`, verified with `public/google1231b98d1343a91c.html`. Keep that file: removing it unverifies the site. The sitemap to submit is `https://www.farefarms.com/sitemap.xml`. A Domain property (DNS TXT record in Cloudflare) would also cover the bare domain once it resolves.
 - **Content:** the Learn library, crops, recipes, stories and events are empty. Publishing Kor's reviewed history articles and grower profiles is the biggest SEO gain left.
 - **Reviewer:** decide whether Kor also gets the Reviewer role or someone else approves articles.
 - **Clean-up:** delete the temporary `handoff-photos` branch on GitHub (it only held Kor's photos for upload). On Adebisi's Mac, `farmportal-live/.handoff-tmp/` and `Downloads/FARE handoff web photos/` hold working copies and can be deleted.
